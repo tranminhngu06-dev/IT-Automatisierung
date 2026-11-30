@@ -43,6 +43,38 @@ const faqs = [
     answer:
       'Wir starten mit einem unverbindlichen Gespräch, klären Ihre Ziele und Datenquellen und schlagen dann einen überschaubaren ersten Schritt vor.',
   },
+  {
+    question: 'Was kostet die erste Beratung?',
+    answer:
+      'Die Erstberatung dauert 30–45 Minuten und ist kostenlos. Danach erhalten Sie eine transparente Empfehlung mit Umfang und Preis, ohne Verpflichtung.',
+  },
+]
+
+const offers = [
+  {
+    title: 'Kostenlose Erstberatung',
+    price: '0 €',
+    description: 'Ein unverbindliches Kennenlernen, in dem wir Ihre Abläufe und mögliche Einsparpotenziale besprechen.',
+    features: ['30–45 Minuten', 'Kurze Ist-Analyse', 'Klare nächste Schritte'],
+  },
+  {
+    title: 'Dashboard',
+    price: 'ab 590 €',
+    description: 'Ein übersichtliches Dashboard für Umsatz, Aufträge, Kunden oder andere Kennzahlen Ihres Unternehmens.',
+    features: ['Vorhandene Datenquellen', 'Wichtige Kennzahlen', 'Einführung und Dokumentation'],
+  },
+  {
+    title: 'Automatisierung',
+    price: 'ab 390 €',
+    description: 'Die Übertragung von Daten und wiederkehrende Abläufe werden zuverlässig automatisiert.',
+    features: ['Automatische Berichte', 'Systemverbindungen', 'Test und Übergabe'],
+  },
+  {
+    title: 'IT-Betreuung',
+    price: 'ab 149 € / Monat',
+    description: 'Fortlaufende Betreuung für Anpassungen, Fehlerprüfung und kleinere Optimierungen.',
+    features: ['Monatlicher Support', 'Kleinere Anpassungen', 'Persönliche Ansprechpartner'],
+  },
 ]
 
 function Icon({ name, size = 22 }: { name: string; size?: number }) {
@@ -80,6 +112,7 @@ function App() {
         </button>
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Hauptnavigation">
           <a href="#loesung" onClick={closeMenu}>Was wir tun</a>
+          <a href="#angebote" onClick={closeMenu}>Angebote</a>
           <a href="#ablauf" onClick={closeMenu}>So geht’s</a>
           <a href="#fragen" onClick={closeMenu}>Fragen</a>
           <a className="nav-cta" href="#kontakt" onClick={closeMenu}>Kennenlernen <Icon name="arrow" size={17} /></a>
@@ -93,7 +126,7 @@ function App() {
             <h1>Gute Daten.<br /><span>Gute Entscheidungen.</span></h1>
             <p className="hero-lede">Ihr Unternehmen ist zu klein für ein eigenes Analysten-Team? Dann holen wir das Beste aus Ihren Daten heraus – mit klaren Dashboards und Automatisierungen, die einfach funktionieren.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#kontakt">Lösung kennenlernen <Icon name="arrow" size={18} /></a>
+              <a className="button button-primary" href="#angebote">Angebote ansehen <Icon name="arrow" size={18} /></a>
               <a className="text-link" href="#loesung">Mehr erfahren <span>↓</span></a>
             </div>
             <div className="hero-proof"><div className="proof-avatars"><span>K</span><span>M</span><span>L</span></div><p><strong>Persönlich statt kompliziert.</strong><br />Direkt an Ihrer Seite – von Anfang an.</p></div>
@@ -123,11 +156,30 @@ function App() {
 
         <section className="year-end-section section-pad" id="jahresende"><div className="year-end-copy"><div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> JAHRESENDE OHNE ZAHLENCHAOS</div><h2>Das Jahr geht zu Ende.<br /><span>Der Überblick bleibt.</span></h2><p>Wenn Belege, Tabellen und offene Fragen zusammenkommen, unterstützen wir Sie dabei, Ihre Zahlen rechtzeitig zu ordnen – damit Sie vorbereitet ins neue Geschäftsjahr starten.</p><a className="button button-light" href="#kontakt">Jahresend-Check besprechen <Icon name="arrow" size={18} /></a><div className="year-end-footnote"><span>✓</span> Ein klarer Blick auf das, was noch offen ist.</div></div><div className="year-end-panel"><div className="checklist-head"><span>JAHRESABSCHLUSS-VORBEREITUNG</span><span className="checklist-quarter">Q4 / Q1</span></div><div className="checklist-progress"><span>Ihr Fortschritt</span><strong>3 von 4 erledigt</strong><div><i /></div></div><ul><li className="done"><span><Icon name="check" size={15} /></span><div><strong>Datenquellen zusammengeführt</strong><small>Finanzen &amp; Buchhaltung</small></div><b>ERLEDIGT</b></li><li className="done"><span><Icon name="check" size={15} /></span><div><strong>Offene Posten sichtbar</strong><small>Aktualisiert am 28. Nov.</small></div><b>ERLEDIGT</b></li><li className="done"><span><Icon name="check" size={15} /></span><div><strong>Abweichungen geprüft</strong><small>3 Punkte zur Klärung</small></div><b>ERLEDIGT</b></li><li className="pending"><span>04</span><div><strong>Jahresübersicht exportieren</strong><small>Bereit für den nächsten Schritt</small></div><span className="pending-arrow"><Icon name="arrow" size={17} /></span></li></ul><div className="panel-note"><span>✳</span><p><strong>Gut vorbereitet ist halb abgeschlossen.</strong><br />Wir helfen, den Überblick zu behalten – Schritt für Schritt.</p></div></div></section>
 
+        <section className="offers-section section-pad" id="angebote">
+          <div className="section-heading">
+            <div><div className="eyebrow"><span className="eyebrow-dot" /> ANGEBOTE UND START</div><h2>Klar anfangen.<br /><span>Spürbaren Nutzen schaffen.</span></h2></div>
+            <p>Wir beginnen mit einem kostenlosen Kennenlernen und empfehlen erst danach das passende Paket.</p>
+          </div>
+          <div className="offers-grid">
+            {offers.map((offer) => (
+              <article className="offer-card" key={offer.title}>
+                <h3>{offer.title}</h3>
+                <strong className="offer-price">{offer.price}</strong>
+                <p>{offer.description}</p>
+                <ul>{offer.features.map((feature) => <li key={feature}><Icon name="check" size={15} /> {feature}</li>)}</ul>
+                <a className="text-link" href="#kontakt">Gespräch vereinbaren <Icon name="arrow" size={17} /></a>
+              </article>
+            ))}
+          </div>
+          <p className="offers-note">Die angegebenen Preise sind Startpreise. Umfang und individueller Aufwand werden vor Beginn transparent abgestimmt.</p>
+        </section>
+
         <section className="process-section section-pad" id="ablauf"><div className="process-intro"><div className="eyebrow"><span className="eyebrow-dot" /> EINFACH ANFANGEN</div><h2>Von „zu viele Tabellen“<br />zu <span>„alles im Blick“.</span></h2><p>Kein Großprojekt. Wir starten dort, wo es für Sie den größten Unterschied macht.</p><a className="text-link process-link" href="#kontakt">Unverbindlich sprechen <Icon name="arrow" size={17} /></a></div><div className="process-steps"><article><span className="step-number">01</span><div><h3>Erst verstehen</h3><p>Wir hören zu, schauen auf Ihre Abläufe und finden gemeinsam heraus, was Sie wirklich brauchen.</p></div></article><article><span className="step-number">02</span><div><h3>Klein starten</h3><p>Wir verbinden Ihre vorhandenen Daten und bauen einen ersten Überblick – passend zu Ihrem Alltag.</p></div></article><article><span className="step-number">03</span><div><h3>Dranbleiben</h3><p>Sie nutzen die Lösung, wir optimieren mit Ihnen. Damit aus guten Daten bessere Entscheidungen werden.</p></div></article></div></section>
 
         <section className="faq-section section-pad" id="fragen"><div className="faq-heading"><div className="eyebrow"><span className="eyebrow-dot" /> GUTE FRAGE</div><h2>Das fragen uns<br /><span>viele Unternehmen.</span></h2><p>Sie haben noch eine andere Frage? Wir hören gern zu.</p><a href="#kontakt" className="text-link">Frage direkt stellen <Icon name="arrow" size={17} /></a></div><div className="faq-list">{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}<span>+</span></summary><p>{faq.answer}</p></details>)}</div></section>
 
-        <section className="contact-section section-pad" id="kontakt"><div className="contact-decoration">✳</div><div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> DER ERSTE SCHRITT IST EIN GESPRÄCH</div><h2>Ihr Bauchgefühl sagt,<br /><span>da geht noch mehr?</span></h2><p>Erzählen Sie uns, wo es hakt. Wir finden gemeinsam heraus, ob und wie Automatisierung Ihrem Unternehmen helfen kann.</p><a className="button button-light" href="mailto:hallo@klarwerk-it.de?subject=Unverbindliches%20Kennenlernen">Unverbindlich kennenlernen <Icon name="arrow" size={18} /></a><small>Persönlich. Ohne Verpflichtung. Auf Augenhöhe.</small></section>
+        <section className="contact-section section-pad" id="kontakt"><div className="contact-decoration">✳</div><div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> DER ERSTE SCHRITT IST EIN GESPRÄCH</div><h2>Ihr Bauchgefühl sagt,<br /><span>da geht noch mehr?</span></h2><p>Erzählen Sie uns, wo es hakt. In einer kostenlosen Erstberatung von 30–45 Minuten finden wir gemeinsam heraus, ob eine Lösung zu Ihrem Unternehmen passt.</p><a className="button button-light" href="mailto:hallo@klarwerk-it.de?subject=Kostenlose%20Erstberatung">Kostenlose Erstberatung <Icon name="arrow" size={18} /></a><small>30–45 Minuten. Persönlich. Ohne Verpflichtung.</small></section>
       </main>
 
       <footer className="site-footer"><a className="brand footer-brand" href="#start"><span className="brand-mark"><span /><span /><span /></span><span>klarwerk IT<span className="brand-period">.</span></span></a><span>Gute Daten. Gute Entscheidungen.</span><span>© {currentYear} klarwerk IT</span></footer>
