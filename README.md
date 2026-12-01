@@ -1,4 +1,4 @@
-# klarwerk IT – IT-Automatisierung für kleine Unternehmen
+# Klarwerk Data – IT-Automatisierung für kleine Unternehmen
 
 Eine responsive, deutschsprachige Landingpage für einen Service, der kleinen Unternehmen professionelle Dashboards, Datenübersichten und alltagstaugliche Automatisierungen bietet – ohne eigenes Analysten-Team. Der Jahresend-Abschnitt zeigt beispielhaft Unterstützung bei der strukturierten Vorbereitung auf den Jahresabschluss.
 

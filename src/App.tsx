@@ -126,9 +126,9 @@ function App() {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="brand" href="#start" aria-label="klarwerk IT – zur Startseite" onClick={closeMenu}>
+        <a className="brand" href="#start" aria-label="klarwerk data – zur Startseite" onClick={closeMenu}>
           <span className="brand-mark"><span /><span /><span /></span>
-          <span>klarwerk IT<span className="brand-period">.</span></span>
+          <span>klarwerk data<span className="brand-period">.</span></span>
         </a>
         <button className="menu-toggle" aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           <Icon name={menuOpen ? 'close' : 'menu'} />
@@ -285,7 +285,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="site-footer"><a className="brand footer-brand" href="#start"><span className="brand-mark"><span /><span /><span /></span><span>klarwerk IT<span className="brand-period">.</span></span></a><span>Gute Daten. Gute Entscheidungen.</span><span>© {currentYear} klarwerk IT</span></footer>
+      <footer className="site-footer"><a className="brand footer-brand" href="#start"><span className="brand-mark"><span /><span /><span /></span><span>klarwerk data<span className="brand-period">.</span></span></a><span>Gute Daten. Gute Entscheidungen.</span><span>© {currentYear} klarwerk data</span></footer>
     </div>
   )
 }
