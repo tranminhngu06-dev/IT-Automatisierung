@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
+const minimumConsultationDate = new Date().toISOString().split('T')[0]
 
 const services = [
   {
@@ -97,8 +98,30 @@ function Icon({ name, size = 22 }: { name: string; size?: number }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
+
+  const handleConsultationSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const subject = 'Anfrage fuer eine kostenlose Erstberatung'
+    const body = [
+      `Name: ${String(formData.get('name') ?? '')}`,
+      `E-Mail: ${String(formData.get('email') ?? '')}`,
+      `Telefon: ${String(formData.get('phone') ?? '')}`,
+      `Unternehmen: ${String(formData.get('company') ?? '')}`,
+      `Thema: ${String(formData.get('topic') ?? '')}`,
+      `Wunschtermin: ${String(formData.get('date') ?? '')}`,
+      `Uhrzeit: ${String(formData.get('time') ?? '')}`,
+      '',
+      `Wunsch / Herausforderung:${String('\n')}${String(formData.get('message') ?? '')}`,
+    ].join('\n')
+
+    setSubmitted(true)
+    window.location.href = `mailto:hallo@klarwerk-it.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
 
   return (
     <div className="site-shell">
@@ -179,7 +202,87 @@ function App() {
 
         <section className="faq-section section-pad" id="fragen"><div className="faq-heading"><div className="eyebrow"><span className="eyebrow-dot" /> GUTE FRAGE</div><h2>Das fragen uns<br /><span>viele Unternehmen.</span></h2><p>Sie haben noch eine andere Frage? Wir hören gern zu.</p><a href="#kontakt" className="text-link">Frage direkt stellen <Icon name="arrow" size={17} /></a></div><div className="faq-list">{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}<span>+</span></summary><p>{faq.answer}</p></details>)}</div></section>
 
-        <section className="contact-section section-pad" id="kontakt"><div className="contact-decoration">✳</div><div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> DER ERSTE SCHRITT IST EIN GESPRÄCH</div><h2>Ihr Bauchgefühl sagt,<br /><span>da geht noch mehr?</span></h2><p>Erzählen Sie uns, wo es hakt. In einer kostenlosen Erstberatung von 30–45 Minuten finden wir gemeinsam heraus, ob eine Lösung zu Ihrem Unternehmen passt.</p><a className="button button-light" href="mailto:hallo@klarwerk-it.de?subject=Kostenlose%20Erstberatung">Kostenlose Erstberatung <Icon name="arrow" size={18} /></a><small>30–45 Minuten. Persönlich. Ohne Verpflichtung.</small></section>
+        <section className="contact-section section-pad" id="kontakt">
+          <div className="contact-decoration">✳</div>
+          <div className="contact-layout">
+            <div className="contact-copy">
+              <div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> DER ERSTE SCHRITT IST EIN GESPRÄCH</div>
+              <h2>Ihr Bauchgefühl sagt,<br /><span>da geht noch mehr?</span></h2>
+              <p>Erzählen Sie uns, wo es hakt. In einer kostenlosen Erstberatung von 30–45 Minuten finden wir gemeinsam heraus, ob eine Lösung zu Ihrem Unternehmen passt.</p>
+              <small>30–45 Minuten. Persönlich. Ohne Verpflichtung.</small>
+            </div>
+
+            <form className="contact-form" onSubmit={handleConsultationSubmit}>
+              {submitted ? (
+                <div className="form-success" role="status">
+                  <span><Icon name="check" size={22} /></span>
+                  <h3>Vielen Dank für Ihre Anfrage.</h3>
+                  <p>Ihre Angaben wurden vorbereitet. Bitte bestätigen Sie den Versand in Ihrem E-Mail-Programm.</p>
+                  <button type="button" className="form-reset" onClick={() => setSubmitted(false)}>Weitere Anfrage senden</button>
+                </div>
+              ) : (
+                <>
+                  <div className="form-grid">
+                    <label>
+                      <span>Name *</span>
+                      <input type="text" name="name" autoComplete="name" required />
+                    </label>
+                    <label>
+                      <span>E-Mail *</span>
+                      <input type="email" name="email" autoComplete="email" required />
+                    </label>
+                    <label>
+                      <span>Telefon</span>
+                      <input type="tel" name="phone" autoComplete="tel" />
+                    </label>
+                    <label>
+                      <span>Unternehmen</span>
+                      <input type="text" name="company" autoComplete="organization" />
+                    </label>
+                  </div>
+                  <label>
+                    <span>Was möchten Sie besprechen? *</span>
+                    <select name="topic" required defaultValue="">
+                      <option value="" disabled>Bitte auswählen</option>
+                      <option>Dashboard / Kennzahlen</option>
+                      <option>Automatisierung</option>
+                      <option>IT-Betreuung</option>
+                      <option>Jahresend-Check</option>
+                      <option>Sonstiges</option>
+                    </select>
+                  </label>
+                  <div className="form-grid form-grid-date">
+                    <label>
+                      <span>Wunschtermin</span>
+                      <input type="date" name="date" min={minimumConsultationDate} />
+                    </label>
+                    <label>
+                      <span>Bevorzugte Uhrzeit</span>
+                      <select name="time" defaultValue="">
+                        <option value="">Keine Präferenz</option>
+                        <option>09:00–11:00 Uhr</option>
+                        <option>11:00–13:00 Uhr</option>
+                        <option>13:00–15:00 Uhr</option>
+                        <option>15:00–17:00 Uhr</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label>
+                    <span>Ihr Wunsch oder Ihre Herausforderung *</span>
+                    <textarea name="message" rows={4} required placeholder="Was soll im Erstgespräch besser werden?" />
+                  </label>
+                  <label className="privacy-check">
+                    <input type="checkbox" name="privacy" required />
+                    <span>Ich stimme der Verarbeitung meiner Angaben zur Kontaktaufnahme zu. *</span>
+                  </label>
+                  <button className="button button-light form-submit" type="submit">
+                    Anfrage &amp; Terminwunsch senden <Icon name="arrow" size={18} />
+                  </button>
+                </>
+              )}
+            </form>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer"><a className="brand footer-brand" href="#start"><span className="brand-mark"><span /><span /><span /></span><span>klarwerk IT<span className="brand-period">.</span></span></a><span>Gute Daten. Gute Entscheidungen.</span><span>© {currentYear} klarwerk IT</span></footer>
